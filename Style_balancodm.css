@@ -1,0 +1,222 @@
+/* ==========================================================
+   Cardápio Balanço do Mar — style.css
+   Leve (sem fontes externas, sem imagens, sem bibliotecas).
+   Pensado primeiro para celular (mobile-first).
+   ========================================================== */
+
+/* ---------- Cores e medidas (mude aqui para trocar o visual) ---------- */
+:root {
+  --fundo: #fbf7ef;        /* areia clara */
+  --cartao: #ffffff;
+  --texto: #1d2b33;
+  --texto-suave: #55656e;
+  --azul: #0b5c7a;         /* azul-mar (títulos e aba aberta) */
+  --azul-claro: #e4f1f6;
+  --destaque: #d9622b;     /* coral (detalhes) */
+  --linha: #e3ddd0;
+  --raio: 12px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  /* Fontes que já existem no aparelho: nada para baixar */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* header e nav vazios não ocupam espaço */
+header:empty,
+nav:empty {
+  display: none;
+}
+
+header,
+nav {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem 1rem 0;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}
+
+/* ---------- Títulos ---------- */
+h1 {
+  margin: 0.5rem 0 1rem;
+  text-align: center;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--azul);
+  letter-spacing: 0.02em;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin: 0.5rem auto 0;
+  border-radius: 2px;
+  background: var(--destaque);
+}
+
+h2 {
+  margin: 1.25rem 0 0.25rem;
+  padding-bottom: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--azul);
+  border-bottom: 2px solid var(--azul-claro);
+}
+
+/* ---------- Abas (details/summary) ---------- */
+details {
+  margin-bottom: 0.75rem;
+  background: var(--cartao);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+
+summary {
+  position: relative;
+  display: block;
+  min-height: 52px;               /* área boa para o toque do dedo */
+  padding: 0.85rem 3rem 0.85rem 1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--azul);
+  cursor: pointer;
+  list-style: none;               /* remove a setinha padrão */
+  -webkit-tap-highlight-color: transparent;
+  scroll-margin-top: 0.5rem;      /* folga ao rolar até a aba */
+}
+
+summary::-webkit-details-marker {
+  display: none;                  /* Safari/Chrome antigos */
+}
+
+/* Setinha desenhada só com CSS (sem imagem) */
+summary::after {
+  content: "";
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-right: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+/* Aba aberta: destaque em azul e setinha para cima */
+details[open] > summary {
+  background: var(--azul);
+  color: #fff;
+}
+
+details[open] > summary::after {
+  transform: translateY(-30%) rotate(-135deg);
+}
+
+summary:hover {
+  background: var(--azul-claro);
+}
+
+details[open] > summary:hover {
+  background: var(--azul);
+}
+
+summary:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: -3px;
+}
+
+/* Conteúdo dentro da aba */
+details > :not(summary) {
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+details > ul:last-child {
+  margin-bottom: 1rem;
+}
+
+/* ---------- Listas ---------- */
+ul {
+  margin: 0.5rem 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--linha);
+  break-inside: avoid;
+}
+
+li:last-child {
+  border-bottom: 0;
+}
+
+/* Efeito leve ao abrir (desligado para quem prefere menos movimento) */
+@media (prefers-reduced-motion: no-preference) {
+  details[open] > :not(summary) {
+    animation: aparecer 0.2s ease-out;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  summary::after {
+    transition: none;
+  }
+}
+
+/* ---------- Telas maiores (tablet / computador) ---------- */
+@media (min-width: 640px) {
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  summary {
+    font-size: 1.25rem;
+  }
+
+  /* Listas em duas colunas para não ficarem enormes */
+  ul {
+    column-count: 2;
+    column-gap: 2rem;
+  }
+}
