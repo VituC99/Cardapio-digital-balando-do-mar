@@ -1,23 +1,17 @@
-/* ==========================================================
-   Cardápio Balanço do Mar — style.css
-   Leve (sem fontes externas, sem imagens, sem bibliotecas).
-   Pensado primeiro para celular (mobile-first).
-   ========================================================== */
-
-/* ---------- Cores e medidas (mude aqui para trocar o visual) ---------- */
 :root {
-  --fundo: #fbf7ef;        /* areia clara */
-  --cartao: #ffffff;
-  --texto: #1d2b33;
-  --texto-suave: #55656e;
-  --azul: #0b5c7a;         /* azul-mar (títulos e aba aberta) */
-  --azul-claro: #e4f1f6;
-  --destaque: #d9622b;     /* coral (detalhes) */
-  --linha: #e3ddd0;
-  --raio: 12px;
+  --azulejo: #1a4a8a;
+  --azulejo-escuro: #102f5c;
+  --dende: #d4561b;
+  --dende-escuro: #a63f10;
+  --dende-claro: #f2a15f;
+  --papel: #f5ebd3;
+  --papel-claro: #fbf4e2;
+  --papel-escuro: #e8d9b4;
+  --tinta: #221c16;
+
+  --serifa: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
 }
 
-/* ---------- Base ---------- */
 *,
 *::before,
 *::after {
@@ -31,148 +25,224 @@ html {
 
 body {
   margin: 0;
-  background: var(--fundo);
-  color: var(--texto);
-  /* Fontes que já existem no aparelho: nada para baixar */
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 1rem;
-  line-height: 1.5;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--serifa);
+  font-size: 1.0625rem;
+  line-height: 1.45;
 }
 
-/* header e nav vazios não ocupam espaço */
 header:empty,
 nav:empty {
   display: none;
 }
 
-header,
+header {
+  position: relative;
+  margin-bottom: 14px;
+  padding: 1.6rem 1rem 1.4rem;
+  text-align: center;
+  color: var(--papel);
+  background-color: var(--azulejo);
+
+  background-image:
+    radial-gradient(circle, rgba(245, 235, 211, 0.3) 0 2px, transparent 2.5px),
+    linear-gradient(45deg, transparent 47%, rgba(245, 235, 211, 0.13) 47% 53%, transparent 53%),
+    linear-gradient(-45deg, transparent 47%, rgba(245, 235, 211, 0.13) 47% 53%, transparent 53%);
+  background-size: 28px 28px;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 1px);
+  height: 15px;
+  background: radial-gradient(circle at 50% 0, var(--azulejo) 13.5px, transparent 14px) 0 0 / 28px 14px repeat-x;
+}
+
+header p {
+  margin: 0;
+  font-size: clamp(1.8rem, 9vw, 2.75rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.1;
+  text-shadow: 2px 2px 0 var(--azulejo-escuro);
+}
+
+header p::after {
+  content: "≈ ≈ ≈";
+  content: "≈ ≈ ≈" / "";
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  font-style: normal;
+  letter-spacing: 0.5em;
+  text-shadow: none;
+  color: var(--dende-claro);
+}
+
 nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
   max-width: 720px;
   margin: 0 auto;
-  padding: 1rem 1rem 0;
+  padding: 0.5rem 1rem 0;
+}
+
+nav button {
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+nav button:hover {
+  color: var(--azulejo);
+}
+
+nav button[aria-pressed="true"] {
+  border-bottom-color: var(--dende);
+  color: var(--azulejo-escuro);
+  font-weight: 700;
 }
 
 main {
   max-width: 720px;
   margin: 0 auto;
-  padding: 1rem 1rem 3rem;
+  padding: 0.5rem 1rem 3rem;
 }
 
-/* ---------- Títulos ---------- */
 h1 {
-  margin: 0.5rem 0 1rem;
+  margin: 0.75rem 0 1.25rem;
   text-align: center;
-  font-size: 1.75rem;
-  line-height: 1.2;
-  color: var(--azul);
-  letter-spacing: 0.02em;
-}
-
-h1::after {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 4px;
-  margin: 0.5rem auto 0;
-  border-radius: 2px;
-  background: var(--destaque);
-}
-
-h2 {
-  margin: 1.25rem 0 0.25rem;
-  padding-bottom: 0.25rem;
-  font-size: 0.85rem;
+  font-size: 2rem;
+  line-height: 1.1;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--azul);
-  border-bottom: 2px solid var(--azul-claro);
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--azulejo-escuro);
 }
 
-/* ---------- Abas (details/summary) ---------- */
+h1::before,
+h1::after {
+  content: "≈";
+  content: "≈" / "";
+  margin: 0 0.5em;
+  font-variant: normal;
+  color: var(--dende);
+}
+
 details {
-  margin-bottom: 0.75rem;
-  background: var(--cartao);
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  overflow: hidden;
+  margin-bottom: 1rem;
+  background: var(--papel-claro);
+  border: 2px solid var(--tinta);
+  box-shadow: 4px 4px 0 var(--papel-escuro);
+}
+
+details[open] {
+  box-shadow: 4px 4px 0 var(--azulejo);
 }
 
 summary {
   position: relative;
   display: block;
-  min-height: 52px;               /* área boa para o toque do dedo */
-  padding: 0.85rem 3rem 0.85rem 1rem;
-  font-size: 1.15rem;
+  min-height: 56px;
+  padding: 0.9rem 3.25rem 0.9rem 1rem;
+  border-left: 8px solid var(--dende);
+  font-size: 1.3rem;
   font-weight: 700;
-  color: var(--azul);
+  color: var(--azulejo-escuro);
   cursor: pointer;
-  list-style: none;               /* remove a setinha padrão */
+  list-style: none;
   -webkit-tap-highlight-color: transparent;
-  scroll-margin-top: 0.5rem;      /* folga ao rolar até a aba */
+  scroll-margin-top: 0.5rem;
 }
 
 summary::-webkit-details-marker {
-  display: none;                  /* Safari/Chrome antigos */
+  display: none;
 }
 
-/* Setinha desenhada só com CSS (sem imagem) */
 summary::after {
-  content: "";
+  content: "+";
   position: absolute;
-  right: 1.25rem;
+  right: 1rem;
   top: 50%;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-right: 3px solid currentColor;
-  border-bottom: 3px solid currentColor;
-  transform: translateY(-70%) rotate(45deg);
-  transition: transform 0.2s ease;
+  transform: translateY(-50%);
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--dende-escuro);
 }
 
-/* Aba aberta: destaque em azul e setinha para cima */
 details[open] > summary {
-  background: var(--azul);
-  color: #fff;
+  background: var(--azulejo);
+  color: var(--papel);
 }
 
 details[open] > summary::after {
-  transform: translateY(-30%) rotate(-135deg);
+  content: "−";
+  color: var(--dende-claro);
 }
 
-summary:hover {
-  background: var(--azul-claro);
+details:not([open]) > summary:hover {
+  background: var(--papel-escuro);
 }
 
-details[open] > summary:hover {
-  background: var(--azul);
-}
-
-summary:focus-visible {
-  outline: 3px solid var(--destaque);
+summary:focus-visible,
+nav button:focus-visible {
+  outline: 3px solid var(--dende);
   outline-offset: -3px;
 }
 
-/* Conteúdo dentro da aba */
+nav button:focus-visible {
+  outline-offset: 2px;
+}
+
 details > :not(summary) {
   margin-left: 1rem;
   margin-right: 1rem;
+}
+
+h2 {
+  margin-top: 1.1rem;
+  margin-bottom: 0.1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--dende-escuro);
+
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--dende);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+  text-decoration-skip-ink: none;
+}
+
+ul {
+  margin-top: 0.4rem;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
 }
 
 details > ul:last-child {
   margin-bottom: 1rem;
 }
 
-/* ---------- Listas ---------- */
-ul {
-  margin: 0.5rem 1rem 0;
-  padding: 0;
-  list-style: none;
-}
-
 li {
-  padding: 0.55rem 0;
-  border-bottom: 1px dashed var(--linha);
+  position: relative;
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  border-bottom: 1px dotted rgba(34, 28, 22, 0.4);
   break-inside: avoid;
 }
 
@@ -180,41 +250,24 @@ li:last-child {
   border-bottom: 0;
 }
 
-/* Efeito leve ao abrir (desligado para quem prefere menos movimento) */
-@media (prefers-reduced-motion: no-preference) {
-  details[open] > :not(summary) {
-    animation: aparecer 0.2s ease-out;
-  }
+li::before {
+  content: "~";
+  content: "~" / "";
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+  color: var(--dende);
 }
 
-@keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  summary::after {
-    transition: none;
-  }
-}
-
-/* ---------- Telas maiores (tablet / computador) ---------- */
 @media (min-width: 640px) {
   h1 {
-    font-size: 2.25rem;
+    font-size: 2.5rem;
   }
 
   summary {
-    font-size: 1.25rem;
+    font-size: 1.4rem;
   }
 
-  /* Listas em duas colunas para não ficarem enormes */
   ul {
     column-count: 2;
     column-gap: 2rem;
