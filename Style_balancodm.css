@@ -273,3 +273,16 @@ li::before {
     column-gap: 2rem;
   }
 }
+
+li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.preco {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--dende-escuro);
+}

@@ -83,7 +83,7 @@ const traducoes = {
   },
 };
 
-const elementos = document.querySelectorAll("h1, h2, summary, li");
+const elementos = document.querySelectorAll("h1, h2, summary, .nome");
 
 elementos.forEach(function (el) {
   el.dataset.original = el.textContent.trim();
