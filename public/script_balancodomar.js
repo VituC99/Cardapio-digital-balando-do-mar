@@ -46,6 +46,7 @@ const traducoes = {
     "Sururú": "Sururu (small mussels)",
     "Polvo": "Octopus",
     "Feijão": "Beans",
+    "Todos os pratos servem 2 pessoas e acompanham arroz, feijão ou pirão e farofa.": "All dishes serve 2 people and come with rice, beans or pirão (cassava-flour porridge), and farofa (toasted cassava flour).",
   },
   es: {
     "Cardápio": "Menú",
@@ -80,10 +81,11 @@ const traducoes = {
     "Sururú": "Sururú (mejillones pequeños)",
     "Polvo": "Pulpo",
     "Feijão": "Frijoles",
+    "Todos os pratos servem 2 pessoas e acompanham arroz, feijão ou pirão e farofa.": "Todos los platos sirven 2 personas y vienen con arroz, frijoles o pirão (gachas de harina de mandioca) y farofa (harina de mandioca tostada).",
   },
 };
 
-const elementos = document.querySelectorAll("h1, h2, summary, .nome");
+const elementos = document.querySelectorAll("h1, h2, summary, .nome, .aviso");
 
 elementos.forEach(function (el) {
   el.dataset.original = el.textContent.trim();

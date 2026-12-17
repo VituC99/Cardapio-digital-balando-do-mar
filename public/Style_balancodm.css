@@ -192,3 +192,13 @@ li:last-child {
     padding: 10px 0;
   }
 }
+
+.aviso {
+  margin: 10px 14px 6px;
+  padding: 9px 12px;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: var(--tinta);
+  background-color: var(--areia);
+  border-left: 3px solid var(--sol);
+}
