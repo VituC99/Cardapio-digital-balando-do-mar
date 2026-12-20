@@ -43,10 +43,17 @@ const traducoes = {
     "Arroz": "Rice",
     "Salada": "Salad",
     "Camarão": "Shrimp",
-    "Sururú": "Sururu (small mussels)",
+    "Sururu": "Sururu (small mussels)",
     "Polvo": "Octopus",
     "Feijão": "Beans",
     "Todos os pratos servem 2 pessoas e acompanham arroz, feijão ou pirão e farofa.": "All dishes serve 2 people and come with rice, beans or pirão (cassava-flour porridge), and farofa (toasted cassava flour).",
+    "Acompanha arroz e salada": "Comes with rice and salad",
+    "Acompanha arroz, feijão e salada": "Comes with rice, beans and salad",
+    "Acompanha farofa e salada": "Comes with farofa and salad",
+    "Acompanha aipim frito": "Comes with fried cassava",
+    "Acompanha queijo ralado": "Comes with grated cheese",
+    "6 unidades nas opções: peixe, carne seca, bacalhau ou camarão": "6 pieces. Options: fish, dried beef, salt cod or shrimp",
+    "6 unidades": "6 pieces",
   },
   es: {
     "Cardápio": "Menú",
@@ -78,14 +85,39 @@ const traducoes = {
     "Arroz": "Arroz",
     "Salada": "Ensalada",
     "Camarão": "Camarones",
-    "Sururú": "Sururú (mejillones pequeños)",
+    "Sururu": "Sururu (mejillones pequeños)",
     "Polvo": "Pulpo",
     "Feijão": "Frijoles",
     "Todos os pratos servem 2 pessoas e acompanham arroz, feijão ou pirão e farofa.": "Todos los platos sirven 2 personas y vienen con arroz, frijoles o pirão (gachas de harina de mandioca) y farofa (harina de mandioca tostada).",
+    "Acompanha arroz e salada": "Acompaña arroz y ensalada",
+    "Acompanha arroz, feijão e salada": "Acompaña arroz, frijoles y ensalada",
+    "Acompanha farofa e salada": "Acompaña farofa y ensalada",
+    "Acompanha aipim frito": "Acompaña mandioca frita",
+    "Acompanha queijo ralado": "Acompaña queso rallado",
+    "6 unidades nas opções: peixe, carne seca, bacalhau ou camarão": "6 unidades. Opciones: pescado, carne seca, bacalao o camarón",
+    "6 unidades": "6 unidades",
   },
 };
 
-const elementos = document.querySelectorAll("h1, h2, summary, .nome, .aviso");
+function normalizar(texto) {
+  return String(texto)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+const traducoesNormalizadas = {};
+
+Object.keys(traducoes).forEach(function (idioma) {
+  traducoesNormalizadas[idioma] = {};
+  Object.keys(traducoes[idioma]).forEach(function (chave) {
+    traducoesNormalizadas[idioma][normalizar(chave)] = traducoes[idioma][chave];
+  });
+});
+
+const elementos = document.querySelectorAll("h1, h2, summary, .nome, .info, .aviso");
 
 elementos.forEach(function (el) {
   el.dataset.original = el.textContent.trim();
@@ -96,9 +128,10 @@ function traduzir(idioma) {
 
   elementos.forEach(function (el) {
     const original = el.dataset.original;
+    const tabela = traducoesNormalizadas[idioma];
     let texto = original;
-    if (traducoes[idioma] && traducoes[idioma][original]) {
-      texto = traducoes[idioma][original];
+    if (tabela && tabela[normalizar(original)]) {
+      texto = tabela[normalizar(original)];
     }
     if (el.textContent !== texto) {
       el.textContent = texto;
